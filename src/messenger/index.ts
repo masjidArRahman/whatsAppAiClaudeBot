@@ -1,4 +1,4 @@
-import makeWASocket, { useMultiFileAuthState, DisconnectReason } from '@whiskeysockets/baileys';
+import makeWASocket, { useMultiFileAuthState, fetchLatestBaileysVersion, DisconnectReason } from '@whiskeysockets/baileys';
 import pino from 'pino';
 import qrcode from 'qrcode-terminal';
 import { rm } from 'node:fs/promises';
@@ -42,8 +42,12 @@ class BaileysMessenger implements Messenger {
     }
 
     const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
+    // The WA Web version bundled with Baileys goes stale and WhatsApp then
+    // rejects the handshake with a 405 loop, so ask for the current one.
+    const { version } = await fetchLatestBaileysVersion();
     this.socket = makeWASocket({
         auth: state,
+        version,
         logger,
         printQRInTerminal: false, // we handle QR display ourselves below
     });

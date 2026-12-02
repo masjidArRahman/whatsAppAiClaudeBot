@@ -15,6 +15,7 @@ const { mockOn, mockSendMessage, mockEnd, mockMakeWASocket, mockUseMultiFileAuth
 vi.mock('@whiskeysockets/baileys', () => ({
   default: mockMakeWASocket,
   useMultiFileAuthState: mockUseMultiFileAuthState,
+  fetchLatestBaileysVersion: vi.fn().mockResolvedValue({ version: [2, 3000, 1] }),
   DisconnectReason: { loggedOut: 401 },
 }));
 
